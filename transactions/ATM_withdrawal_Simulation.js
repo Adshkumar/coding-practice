@@ -54,3 +54,31 @@ withdrawCash("ACC1001", 5000)
   .catch(error => console.log(error));
 
 
+
+
+Get-Process |
+  Where-Object {
+    $_.ProcessName -match 'r0|msedgewebview2|node|rust-analyzer|cargo'
+  } |
+  Sort-Object WorkingSet64 -Descending |
+  Select-Object ProcessName, Id,
+    @{Name='RAM_MB';Expression={
+      [math]::Round($_.WorkingSet64 / 1MB, 1)
+    }}
+
+
+
+
+
+// cpu
+
+Get-Process |
+  Sort-Object WorkingSet64 -Descending |
+  Select-Object -First 20 `
+    ProcessName,
+    Id,
+    @{Name="RAM_MB";Expression={
+      [math]::Round($_.WorkingSet64 / 1MB, 1)
+    }},
+    CPU
+
