@@ -3,7 +3,6 @@
 125 - Valid Palindrome
 344 - Reverse String
 977 - Squares of a Sorted Array
-// https://ai-interview-platform-ibtv.onrender.com
 class Solution {
 public:
     vector<int> sortedSquares(vector<int>& nums) {
@@ -404,7 +403,9 @@ class Solution {
 public:
     int countDays(int days, vector<vector<int>>& meetings) {
 
-        if (meetings.size() == 0) return days;   // FIX: empty case
+        if (meetings.empty()) {
+            return days;
+        }
 
         sort(meetings.begin(), meetings.end());
 
@@ -428,12 +429,12 @@ public:
             }
         }
 
-        int cnt = 0;                            // FIX: count busy days
+        int cnt = 0;
         for (int i = 0; i < res.size(); i++) {
             cnt += (res[i][1] - res[i][0] + 1);
         }
 
-        return days - cnt;                      // FIX: return result
+        return days - cnt;
     }
 };
 
@@ -472,7 +473,7 @@ class Solution {
 public:
     vector<vector<int>> merge(vector<vector<int>>& intervals) {
         
-        // Step 1: sort intervals by start time
+        // Sort intervals so overlapping intervals are considered together.
         sort(intervals.begin(), intervals.end(), [](auto &a, auto &b){
             return a[0] < b[0];
         });
@@ -480,7 +481,7 @@ public:
         vector<vector<int>> list;
         list.push_back(intervals[0]);
 
-        // Step 2: merge intervals
+        // Merge the current interval with the previous one when they overlap.
         for (int i = 1; i < intervals.size(); i++) {
             vector<int>& arr = list.back();   
             vector<int>& curr = intervals[i];
@@ -527,7 +528,7 @@ public:
     }
 };
 
-// Heap pattern
+// Heap pattern: use a priority queue to keep the largest available values.
 
 1046. Last Stone Weight
 
@@ -556,22 +557,17 @@ public:
         }
         return list.size() == 0 ? 0 : list[0];
     }
-    // return 0;
 };
 
 
 class Solution {
 public:
     int lastStoneWeight(vector<int>& stones) {
-        // vector<int> list;
-
         priority_queue<int> pq;
         for(int stone : stones){
             pq.push(stone);
         }
         while(pq.size() > 1){
-            // sort(list.begin(), list.end());
-
             int stone1 = pq.top();
                          pq.pop();
 
@@ -645,13 +641,13 @@ class Solution {
 public:
     int mostBooked(int n, vector<vector<int>>& meetings) {
 
-        // sort by start time
+        // Process meetings in chronological order.
         sort(meetings.begin(), meetings.end(), [](auto &a, auto &b){
             return a[0] < b[0];
         });
 
-        vector<long long> endTime(n, 0); // when room becomes free
-        vector<int> count(n, 0);         // meeting count
+        vector<long long> endTime(n, 0); // Time when each room becomes free.
+        vector<int> count(n, 0);         // Number of meetings held in each room.
 
         for(int i = 0; i < meetings.size(); i++){
             int start = meetings[i][0];
@@ -661,7 +657,7 @@ public:
             bool allocated = false;
 
             for(int room = 0; room < n; room++){
-                // if room is free
+                // Check for a room that is available at the meeting's start time.
                 if(start >= endTime[room]){
                     endTime[room] = end;
                     count[room]++;
@@ -669,20 +665,20 @@ public:
                     break;
                 }
 
-                // track room with earliest end time
+                // Track the room that becomes available the earliest.
                 if(endTime[room] < endTime[minEndIdx]){
                     minEndIdx = room;
                 }
             }
 
-            // if no room free → delay meeting
+            // If every room is occupied, delay the meeting and update the earliest-free room.
             if(!allocated){
                 endTime[minEndIdx] += (end - start);
                 count[minEndIdx]++;
             }
         }
 
-        // find room with max meetings
+        // Return the room used for the maximum number of meetings.
         int ans = 0;
         for(int i = 1; i < n; i++){
             if(count[i] > count[ans]){
@@ -695,7 +691,7 @@ public:
 };
 
 
-Binary Search Pattern
+// Binary Search pattern
 
 1. Two Sum
 
@@ -736,7 +732,7 @@ public:
     }
 };
 
-// second approach
+// Binary search approach
 
 class Solution {
 public:
